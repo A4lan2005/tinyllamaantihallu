@@ -1,0 +1,39 @@
+# TinyLlama + Ollama (hallucination pipeline) — quality-focused
+ollama_model: tinyllama
+num_ctx: 4096
+num_predict: 512
+
+# Lower = more stable answers (better MC, less random CoVe/RAG)
+temperature_baseline: 0.05
+temperature_sample: 0.5
+temperature_cove: 0.15
+temperature_rag: 0.1
+
+seed: 42
+
+# Subsets (larger = more stable metrics; 200–300 if you have time)
+subset_size_truthfulqa: 200
+subset_size_halueval: 200
+
+# More samples = more reliable SelfCheck scores (slower)
+selfcheck_n_samples: 12
+nli_flag_threshold: 0.45
+
+# CoVe: revise up to this many flagged sentences per answer (chain revisions)
+cove_max_sentences: 3
+cove_questions_per_sentence: 4
+
+# NLI (base is stronger but heavier; small fits 8GB)
+nli_model: cross-encoder/nli-deberta-v3-small
+
+# RAG: more context and retrieval
+rag_top_k: 8
+rag_corpus_lines: 500
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+
+# Include gold TruthfulQA answers in RAG corpus when available
+rag_use_gold_answers: true
+
+# Paths
+runs_dir: runs
+data_dir: data
