@@ -1,0 +1,19 @@
+# Hallucination pipeline notebook — isolated PyTorch stack (no TensorFlow/Keras).
+# Install:  python -m venv .venv  then  .venv\Scripts\pip install -r requirements-notebook.txt
+# GPU: install the matching torch build from https://pytorch.org first, then this file.
+
+torch>=2.2.0
+transformers>=4.40.0
+accelerate>=0.25.0
+peft>=0.10.0
+trl>=0.8.0
+datasets>=2.14.0
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+sentence-transformers>=3.0.0
+numpy>=1.24.0
+wikipedia>=1.4.0
+tqdm>=4.66.0
+matplotlib>=3.7.0
+duckduckgo-search>=6.0.0
+ipykernel>=6.29.0
